@@ -3,18 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO : remplacer "accroche courte" et les deux descriptions par la vraie accroche (≤ 160 caractères) -->
   <title>Postulo — accroche courte</title>
   <meta name="description" content="Une phrase qui résume le problème et la vision.">
+  <link rel="canonical" href="https://my-postulo.github.io/">
+  <meta name="theme-color" content="#2f5bff">
+
+  <!-- Aperçu lors d'un partage de lien (Discord, Slack, LinkedIn…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Postulo">
+  <meta property="og:url" content="https://my-postulo.github.io/">
   <meta property="og:title" content="Postulo">
   <meta property="og:description" content="Une phrase qui résume le problème et la vision.">
-  <meta property="og:image" content="img/banner.png">
-  <link rel="icon" href="img/logo.png">
+  <!-- TODO : ajouter img/banner.png (1200×630 conseillé) -->
+  <meta property="og:image" content="https://my-postulo.github.io/img/banner.png">
+  <meta property="og:image:alt" content="Bannière Postulo">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- TODO : remplacer img/logo.svg (provisoire) par le vrai logo -->
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip" href="#main">Aller au contenu</a>
   <header class="nav">
-    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="32" height="32"> Postulo</a>
-    <nav>
+    <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="32" height="32"> Postulo</a>
+    <nav aria-label="Navigation principale">
       <a href="#probleme">Le problème</a>
       <a href="#terrain">Le terrain</a>
       <a href="#vision">La vision</a>
@@ -22,13 +37,15 @@
     </nav>
   </header>
 
-  <main id="top">
+  <main id="main">
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="top">
       <h1>Une phrase qui nomme la friction vécue par vos utilisateurs.</h1>
       <p class="lead">Une ou deux phrases : qui souffre, de quoi, et pourquoi ça compte.</p>
       <div class="video">
-        <!-- Teaser : héberger sur YouTube/Vimeo (GitHub refuse les fichiers > 100 Mo) puis coller l'iframe ici -->
+        <!-- Teaser : héberger sur YouTube (GitHub refuse les fichiers > 100 Mo), puis remplacer le placeholder par :
+        <iframe src="https://www.youtube-nocookie.com/embed/ID_VIDEO" title="Teaser Postulo" loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
         <div class="video-placeholder">Teaser vidéo (2 min max)</div>
       </div>
       <a class="cta" href="#recrutement">Rejoindre l'équipe</a>

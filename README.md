@@ -6,7 +6,9 @@ Support de promotion, **pas un prototype**.
 ## Modifier le site
 - `index.html` : contenu (une section par bloc, commentaires en tête de section)
 - `style.css` : mise en forme
-- `img/` : `logo.png`, `banner.png` (copies de `assets/branding/` du repo officiel)
+- `img/` : `logo.svg` (provisoire), à remplacer par le vrai logo ; ajouter `banner.png` (1200×630, utilisé pour l'aperçu des liens partagés)
+- `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll` : fichiers techniques, rien à toucher
+- Les `TODO` dans `index.html` listent ce qui reste à remplir
 
 Aperçu local : ouvrir `index.html` dans un navigateur, ou `python3 -m http.server` puis http://localhost:8000.
 

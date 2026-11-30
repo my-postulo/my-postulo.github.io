@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://my-postulo.github.io/sitemap.xml
