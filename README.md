@@ -5,7 +5,7 @@ Support de promotion et de recrutement, **pas un prototype**.
 
 ## Modifier le site
 - `index.html` : contenu, une section par bloc. Les `TODO` en commentaire listent ce qui reste à remplir.
-- `style.css` : couleurs du logo (vert profond #013F40, sarcelle #037F73, vert vif #00C27B) sur fond crème ; Figtree + Caveat.
+- `style.css` (après chaque modif, incrémenter le `?v=` du lien dans `index.html` et `404.html`, sinon les navigateurs gardent l'ancienne version ~10 min) : couleurs du logo (vert profond #013F40, sarcelle #037F73, vert vif #00C27B) sur fond crème ; Figtree + Caveat.
 - `img/` : `logo.png` (logo officiel), `logo-mark.png` (icône seule), `favicon-64.png`, `apple-touch-icon.png`, `banner.png` (aperçu 1200×630 des liens partagés), `hero-bureau.webp`. `favicon.ico` à la racine.
 - `fonts/` : polices hébergées sur le site (pas d'appel à Google Fonts, donc pas de transfert d'IP des visiteurs). Licences OFL incluses.
 - `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll` : fichiers techniques.
