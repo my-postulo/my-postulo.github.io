@@ -3,151 +3,397 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : remplacer "accroche courte" et les deux descriptions par la vraie accroche (≤ 160 caractères) -->
-  <title>Postulo — accroche courte</title>
-  <meta name="description" content="Une phrase qui résume le problème et la vision.">
+  <title>Postulo — chercher une alternance ne devrait pas être un deuxième job</title>
+  <meta name="description" content="Postulo, projet de fin d'études Epitech Nantes : une plateforme qui trouve les offres en temps réel et prépare des candidatures fiables, sans jamais rien envoyer sans ton accord. On recrute.">
   <link rel="canonical" href="https://my-postulo.github.io/">
-  <meta name="theme-color" content="#2f5bff">
+  <meta name="theme-color" content="#FBF4EA">
 
   <!-- Aperçu lors d'un partage de lien (Discord, Slack, LinkedIn…) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Postulo">
   <meta property="og:url" content="https://my-postulo.github.io/">
-  <meta property="og:title" content="Postulo">
-  <meta property="og:description" content="Une phrase qui résume le problème et la vision.">
-  <!-- TODO : ajouter img/banner.png (1200×630 conseillé) -->
+  <meta property="og:title" content="Postulo — chercher une alternance ne devrait pas être un deuxième job">
+  <meta property="og:description" content="Projet de fin d'études Epitech Nantes. 3 fondateurs, 7 pôles, 3 semestres. On recrute 4 développeur·ses.">
   <meta property="og:image" content="https://my-postulo.github.io/img/banner.png">
-  <meta property="og:image:alt" content="Bannière Postulo">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Postulo — chercher une alternance ne devrait pas être un deuxième job">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- TODO : remplacer img/logo.svg (provisoire) par le vrai logo -->
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
+
   <header class="nav">
-    <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="32" height="32"> Postulo</a>
-    <nav aria-label="Navigation principale">
-      <a href="#probleme">Le problème</a>
-      <a href="#terrain">Le terrain</a>
-      <a href="#vision">La vision</a>
-      <a href="#recrutement" class="cta-small">On recrute</a>
-    </nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Postulo, retour en haut">
+        <span class="mark" aria-hidden="true">P</span>Postulo
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#probleme">Le problème</a>
+        <a href="#vision">La vision</a>
+        <a href="#defis">Les défis</a>
+        <a href="#feuille-de-route">Feuille de route</a>
+      </nav>
+      <a class="btn btn-dark btn-sm" href="#recrutement">On recrute</a>
+    </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <h1>Une phrase qui nomme la friction vécue par vos utilisateurs.</h1>
-      <p class="lead">Une ou deux phrases : qui souffre, de quoi, et pourquoi ça compte.</p>
-      <div class="video">
-        <!-- Teaser : héberger sur YouTube (GitHub refuse les fichiers > 100 Mo), puis remplacer le placeholder par :
-        <iframe src="https://www.youtube-nocookie.com/embed/ID_VIDEO" title="Teaser Postulo" loading="lazy"
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
-        <div class="video-placeholder">Teaser vidéo (2 min max)</div>
-      </div>
-      <a class="cta" href="#recrutement">Rejoindre l'équipe</a>
-    </section>
 
-    <!-- PROBLÈME -->
-    <section id="probleme">
-      <h2>Le problème</h2>
-      <p>Décrire la douleur concrète, telle qu'observée sur le terrain.</p>
-      <div class="stats">
-        <div class="stat"><strong>XX %</strong><span>des personnes interrogées …</span></div>
-        <div class="stat"><strong>X h</strong><span>perdues par semaine à …</span></div>
-        <div class="stat"><strong>X / Y</strong><span>utilisent un contournement bricolé</span></div>
-      </div>
-      <!-- Verbatims ANONYMISÉS uniquement : ni nom, ni entreprise, ni détail identifiant -->
-      <blockquote>« Verbatim anonymisé d'une interview. » <cite>— Segment (ex. : infirmière libérale)</cite></blockquote>
-    </section>
+    <!-- OUVERTURE -->
+    <section class="wrap hero" id="top">
+      <div class="hero-media">
+        <img src="img/hero-bureau.webp" width="1678" height="937" alt="Un étudiant de dos travaille sur son ordinateur, à son bureau, devant une fenêtre sur les toits" fetchpriority="high">
+        <div class="hero-shade" aria-hidden="true"></div>
 
-    <!-- TERRAIN -->
-    <section id="terrain">
-      <h2>Ce que le terrain nous a appris</h2>
-      <div class="stats">
-        <div class="stat"><strong>XX</strong><span>interviews menées</span></div>
-        <div class="stat"><strong>X</strong><span>segments rencontrés</span></div>
-        <div class="stat"><strong>X</strong><span>observations sur site</span></div>
+        <div class="float float-notif" aria-hidden="true">
+          <span class="mark">P</span>
+          <span><span class="mono small muted">à l'instant</span><strong>Alternance à 94 % pour toi</strong></span>
+        </div>
+        <span class="float float-pill" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          CV et lettre prêts
+        </span>
+
+        <div class="hero-card">
+          <span class="chip-dark mono">Projet de fin d'études · Epitech Nantes</span>
+          <h1>Chercher une alternance ne devrait pas être <span class="accent">un deuxième job.</span></h1>
+          <p>Postulo trouve les offres dès leur publication, explique pourquoi elles te correspondent et prépare une candidature fiable. Tu relis, tu cliques. Rien ne part sans toi.</p>
+          <div class="actions">
+            <a class="btn btn-accent" href="#recrutement">Rejoindre l'équipe
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#teaser">Voir le teaser</a>
+          </div>
+        </div>
       </div>
-      <ul class="learnings">
-        <li><span class="tag ok">Confirmé</span> Hypothèse validée par le terrain.</li>
-        <li><span class="tag ko">Invalidé</span> Ce qu'on croyait au départ et qui s'est révélé faux.</li>
-        <li><span class="tag new">Découvert</span> Ce qu'on n'attendait pas.</li>
+
+      <ul class="facts" aria-label="Le projet en bref">
+        <li><strong>3</strong> fondateurs</li>
+        <li><strong>7</strong> pôles techniques</li>
+        <li><strong>3</strong> semestres</li>
+        <li><strong>5</strong> produits</li>
       </ul>
     </section>
 
-    <!-- PERSONAS -->
-    <section id="personas">
-      <h2>Pour qui</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Persona principal</h3>
-          <p>Son quotidien, ce qu'il utilise aujourd'hui, où ça coince.</p>
+    <!-- TEASER -->
+    <section class="wrap section" id="teaser">
+      <div class="video">
+        <!-- TODO : héberger le teaser sur YouTube (GitHub refuse les fichiers > 100 Mo), puis remplacer le bloc .video-placeholder par :
+        <iframe src="https://www.youtube-nocookie.com/embed/ID_VIDEO" title="Teaser Postulo" loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
+        <div class="video-placeholder">
+          <span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg></span>
+          <span>Le teaser arrive bientôt</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLÈME -->
+    <section class="wrap section" id="probleme">
+      <p class="eyebrow mono">01 · le problème</p>
+      <h2>Trouver une alternance, aujourd'hui, c'est&nbsp;:</h2>
+      <div class="grid-3">
+        <article class="block block-peach">
+          <span class="num mono">a</span>
+          <h3>Passer sur 10 plateformes</h3>
+          <p>Les offres sont dispersées entre job boards, sites d'entreprises et réseaux. On rafraîchit les mêmes pages tous les jours.</p>
         </article>
-        <article class="card">
-          <h3>Persona secondaire</h3>
-          <p>Son quotidien, ce qu'il utilise aujourd'hui, où ça coince.</p>
+        <article class="block block-sage">
+          <span class="num mono">b</span>
+          <h3>Tout refaire à la main</h3>
+          <p>Un CV et une lettre à adapter pour chaque offre. Des heures de copier-coller pour des candidatures qui se ressemblent.</p>
         </article>
+        <article class="block block-slate">
+          <span class="num mono">c</span>
+          <h3>Arriver trop tard</h3>
+          <p>Quand la candidature est enfin prête, l'offre est souvent déjà pourvue.</p>
+        </article>
+      </div>
+      <p class="handnote">On l'a tous vécu en cherchant notre propre alternance.</p>
+    </section>
+
+    <!-- TERRAIN -->
+    <section class="wrap section" id="terrain">
+      <div class="split">
+        <div>
+          <p class="eyebrow mono">02 · le terrain</p>
+          <h2>On ne se fie pas qu'à notre expérience.</h2>
+          <p class="lead">Notre vécu est un point de départ, pas une preuve. On confronte le problème à celles et ceux qui le vivent, et on publie ce qu'on apprend, y compris quand ça nous donne tort.</p>
+        </div>
+        <!-- TODO : remplacer « en cours » par les vrais chiffres (nombre de réponses, d'entretiens, d'écoles)
+             et ajouter 2-3 verbatims ANONYMISÉS (ni nom, ni entreprise, ni école identifiable). -->
+        <ul class="checklist">
+          <li><span class="status mono">en cours</span><div><strong>Questionnaire</strong><span>Objectif&nbsp;: plus de 50 étudiants en recherche d'alternance, de stage ou d'emploi.</span></div></li>
+          <li><span class="status mono">en cours</span><div><strong>Entretiens étudiants</strong><span>Comment ils cherchent, ce qu'ils utilisent, où ils perdent du temps.</span></div></li>
+          <li><span class="status mono">en cours</span><div><strong>Entretiens écoles</strong><span>Les chargés de relations entreprises qui accompagnent les étudiants en recherche.</span></div></li>
+        </ul>
       </div>
     </section>
 
     <!-- VISION -->
-    <section id="vision">
-      <h2>La vision</h2>
-      <p>Ce que la solution change pour l'utilisateur, en termes fonctionnels. Pas de techno.</p>
-      <!-- Un storyboard ou un schéma « avant / après » est idéal ici -->
+    <section class="band" id="vision">
+      <div class="wrap section">
+        <p class="eyebrow mono on-dark">03 · la vision</p>
+        <h2 class="on-dark">Une plateforme qui cherche et prépare <span class="accent-soft">à ta place.</span></h2>
+        <ol class="steps">
+          <li><span class="mono">01</span><h3>Ton CV, une seule fois</h3><p>Avec tes critères&nbsp;: poste, ville, contrat, salaire, télétravail.</p></li>
+          <li><span class="mono">02</span><h3>Les offres en temps réel</h3><p>Une notification dès qu'une offre te correspond, pour postuler parmi les premiers.</p></li>
+          <li><span class="mono">03</span><h3>Un score expliqué</h3><p>«&nbsp;82&nbsp;%, il te manque Docker.&nbsp;» Ce qui colle, ce qui manque.</p></li>
+          <li><span class="mono">04</span><h3>CV et lettre sur mesure</h3><p>Générés pour chaque offre, sans jamais inventer une compétence ou une expérience.</p></li>
+          <li><span class="mono">05</span><h3>Tu valides, tu postules</h3><p>Tu relis et tu cliques toi-même sur «&nbsp;Postuler&nbsp;». Rien n'est envoyé sans ton accord.</p></li>
+          <li><span class="mono">06</span><h3>Le suivi se fait seul</h3><p>Kanban, réponses détectées par email, relances suggérées.</p></li>
+        </ol>
+
+        <figure class="mockup">
+          <div class="browser" aria-hidden="true">
+            <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">postulo · le fil</span></div>
+            <div class="app">
+              <div class="app-side">
+                <span class="app-brand"><span class="mark mark-sm">P</span>Postulo</span>
+                <span class="app-tab active">Le fil</span>
+                <span class="app-tab">Offres · 24</span>
+                <span class="app-tab">CV et lettres</span>
+                <span class="app-tab">Candidatures · 13</span>
+              </div>
+              <div class="app-main">
+                <strong class="app-title">6 nouvelles offres depuis hier</strong>
+                <div class="feed">
+                  <span class="feed-time mono hot">38 s</span>
+                  <div class="ticket">
+                    <div class="ticket-body">
+                      <span class="ticket-head"><span class="logo-sq">K</span><span><strong>Alternance Développeur·se Full-Stack</strong><small>Kairo Santé · Nantes · 1 600 €/mois</small></span></span>
+                      <span class="bars mono"><span class="muted">compétences</span><span class="bar"><i></i><i></i><i></i><i></i><i></i></span><span>react, node, sql</span><span class="muted">trajet</span><span class="bar"><i></i><i></i><i></i><i></i><i class="off"></i></span><span>15 min, tram 2</span></span>
+                    </div>
+                    <div class="ticket-stub"><span class="score">94<small>%</small></span><span class="ready">Candidature prête</span></div>
+                  </div>
+                  <span class="feed-time mono">12 min</span>
+                  <div class="row-offer"><span class="logo-sq light">L</span><span><strong>Développeur·se junior</strong> · Lumen Pay · CDI</span><span class="score-sm">89<small>%</small></span></div>
+                  <span class="feed-time mono">1 h</span>
+                  <div class="row-offer"><span class="logo-sq light">M</span><span><strong>Product designer</strong> · Maré Studio · Stage</span><span class="score-sm">86<small>%</small></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mono">Maquette. Entreprises et offres fictives.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5 PRODUITS -->
+    <section class="wrap section" id="produits">
+      <p class="eyebrow mono">04 · l'écosystème</p>
+      <h2>Cinq produits, <span class="accent">une seule chaîne.</span></h2>
+      <div class="bento">
+        <article class="tile tile-wide">
+          <span class="tag mono">app web</span>
+          <h3>Le poste de pilotage</h3>
+          <p>Offres avec score, détail d'offre, atelier CV et lettre, suivi Kanban, statistiques et tendances du marché, confidentialité.</p>
+        </article>
+        <article class="tile tile-sage">
+          <span class="tag mono">app mobile</span>
+          <h3>Postuler en un geste</h3>
+          <p>Notifications, offres en swipe, validation rapide, rappels.</p>
+        </article>
+        <article class="tile tile-peach">
+          <span class="tag mono">extension navigateur</span>
+          <h3>Les formulaires, remplis</h3>
+          <p>Elle remplit les formulaires des sites de recrutement. Tu vérifies, tu valides.</p>
+        </article>
+        <article class="tile tile-butter">
+          <span class="tag mono">espace écoles</span>
+          <h3>Suivre la promo</h3>
+          <p>Les chargés de relations entreprises suivent leurs étudiants en recherche, avec leur accord.</p>
+        </article>
+        <article class="tile tile-slate">
+          <span class="tag mono">back-office</span>
+          <h3>Garder la qualité</h3>
+          <p>Santé des sources d'offres, qualité de l'IA, modération des offres suspectes.</p>
+        </article>
+      </div>
     </section>
 
     <!-- EXISTANT -->
-    <section id="existant">
-      <h2>Pourquoi l'existant ne suffit pas</h2>
-      <div class="cards">
-        <article class="card"><h3>Alternative A</h3><p>Où elle échoue — et pourquoi les gens l'utilisent quand même.</p></article>
-        <article class="card"><h3>Alternative B</h3><p>Où elle échoue — et pourquoi les gens l'utilisent quand même.</p></article>
-        <article class="card"><h3>Le contournement maison</h3><p>Excel, papier, WhatsApp…</p></article>
+    <section class="wrap section" id="existant">
+      <div class="split">
+        <div>
+          <p class="eyebrow mono">05 · l'existant</p>
+          <h2>Des outils existent. Aucun ne fait toute la chaîne.</h2>
+          <p class="lead">Veille, matching expliqué, génération fiable, envoi assisté, suivi&nbsp;: aujourd'hui, chaque étape demande un outil différent, ou se fait à la main.</p>
+        </div>
+        <ul class="compare">
+          <li><strong>JobTeaser</strong><span>Très présent dans les écoles. Centralise les offres, mais ne prépare pas les candidatures.</span></li>
+          <li><strong>Welcome to the Jungle, LinkedIn, Indeed</strong><span>Beaucoup d'offres et une candidature simplifiée, sans adaptation à chaque offre.</span></li>
+          <li><strong>Extensions de remplissage</strong><span>Remplissent des champs, sans comprendre l'offre ni le profil.</span></li>
+          <li><strong>Outils d'optimisation de CV</strong><span>Améliorent un document, pas la recherche.</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- DÉFIS -->
-    <section id="defis">
-      <h2>Les défis à relever</h2>
-      <p>Ce qui rend le projet ambitieux et intéressant pour une équipe de 7 pendant 3 semestres.</p>
-      <ul>
-        <li>Défi 1</li>
-        <li>Défi 2</li>
-        <li>Défi 3</li>
-      </ul>
+    <section class="wrap section" id="defis">
+      <p class="eyebrow mono">06 · les défis</p>
+      <h2>N'importe qui peut générer une lettre avec une IA.</h2>
+      <p class="lead wide">Notre défi, c'est de le faire de façon <strong>fiable</strong>, <strong>en temps réel</strong>, pour <strong>des milliers d'utilisateurs</strong>, avec des <strong>données personnelles sécurisées</strong>. Voici les objectifs sur lesquels on veut être jugés.</p>
+      <div class="kpis">
+        <div class="kpi kpi-accent"><strong>0</strong><span>information inventée sur 500 générations testées</span></div>
+        <div class="kpi"><strong>&lt;&nbsp;60&nbsp;s</strong><span>entre la publication d'une offre et la notification</span></div>
+        <div class="kpi"><strong>90&nbsp;%</strong><span>de champs bien remplis sur 50 sites de recrutement</span></div>
+        <div class="kpi"><strong>&gt;&nbsp;95&nbsp;%</strong><span>des offres en doublon détectées</span></div>
+        <div class="kpi kpi-wide"><strong>Maison</strong><span>un matching plus performant qu'un LLM généraliste sur notre jeu de test, pour un coût bien inférieur</span></div>
+      </div>
+
+      <div class="why">
+        <h3>Pourquoi ça tient deux ans, même avec l'IA</h3>
+        <p>L'IA accélère l'écriture du code. Elle n'accélère pas&nbsp;:</p>
+        <ul class="pills">
+          <li>l'accumulation de vraies données pour entraîner les modèles</li>
+          <li>les tests sur un vrai cycle de recherche d'alternance</li>
+          <li>les centaines d'itérations pour atteindre ces objectifs</li>
+          <li>une extension à maintenir face à des sites qui changent</li>
+          <li>la conformité RGPD et AI Act</li>
+          <li>les audits de sécurité</li>
+          <li>les partenariats avec les écoles</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRINCIPES -->
+    <section class="wrap section" id="principes">
+      <p class="eyebrow mono">07 · nos principes</p>
+      <h2>Non négociables.</h2>
+      <div class="grid-2">
+        <article class="principle"><h3>L'utilisateur garde le contrôle</h3><p>Chaque candidature est relue et validée par la personne. Postulo n'est pas un robot&nbsp;: l'extension tourne dans son navigateur, sur une page qu'elle a ouverte, à vitesse humaine.</p></article>
+        <article class="principle"><h3>L'IA n'invente rien</h3><p>Chaque phrase d'un CV ou d'une lettre doit venir du profil réel du candidat. Un vérificateur automatique contrôle chaque génération.</p></article>
+        <article class="principle"><h3>On respecte les plateformes</h3><p>Pas de scraping là où il est interdit, jamais de contournement de CAPTCHA. Si un site refuse l'assistance, on passe en mode manuel&nbsp;: tout est prêt à copier-coller.</p></article>
+        <article class="principle"><h3>Données et éthique</h3><p>Données minimales, chiffrées, hébergées en Europe, exportables et supprimables. Pas de dark patterns, des prix clairs, et la qualité des candidatures plutôt que la quantité.</p></article>
+      </div>
+    </section>
+
+    <!-- FEUILLE DE ROUTE -->
+    <section class="band band-cream" id="feuille-de-route">
+      <div class="wrap section">
+        <p class="eyebrow mono">08 · feuille de route</p>
+        <h2>Trois semestres, du terrain à l'échelle.</h2>
+        <ol class="timeline">
+          <li class="now">
+            <span class="when mono">maintenant</span>
+            <h3>Comprendre</h3>
+            <p>Étude de marché et de la concurrence, questionnaire et entretiens, personas, étude des sources d'offres, analyse RGPD et sécurité, maquettes testées.</p>
+          </li>
+          <li>
+            <span class="when mono">semestre 1</span>
+            <h3>MVP</h3>
+            <p>2-3 sources d'offres, profil, matching simple, génération de CV et lettre, extension sur 1-2 sites, bases de sécurité et RGPD.</p>
+          </li>
+          <li>
+            <span class="when mono">semestre 2</span>
+            <h3>Bêta</h3>
+            <p>De vrais étudiants Epitech. App mobile, matching avancé, suivi par email, extension étendue.</p>
+          </li>
+          <li>
+            <span class="when mono">semestre 3</span>
+            <h3>Passage à l'échelle</h3>
+            <p>Espace écoles, détection des fausses offres, tendances du marché, monétisation, performance.</p>
+          </li>
+        </ol>
+        <p class="note">Modèle économique&nbsp;: gratuit sur l'essentiel pour l'étudiant, une offre premium aux prix clairs, et les écoles paient l'espace de suivi de leurs étudiants.</p>
+      </div>
     </section>
 
     <!-- RECRUTEMENT -->
-    <section id="recrutement">
-      <h2>On recrute</h2>
-      <p>4 personnes pour nous rejoindre au Mercato.</p>
-      <div class="cards">
-        <article class="card role"><h3>Rôle 1</h3><p>Ce que tu feras. Requis : … · Appris sur le tas : …</p></article>
-        <article class="card role"><h3>Rôle 2</h3><p>Ce que tu feras. Requis : … · Appris sur le tas : …</p></article>
-        <article class="card role"><h3>Rôle 3</h3><p>Ce que tu feras. Requis : … · Appris sur le tas : …</p></article>
-        <article class="card role"><h3>Rôle 4</h3><p>Ce que tu feras. Requis : … · Appris sur le tas : …</p></article>
+    <section class="wrap section" id="recrutement">
+      <p class="eyebrow mono">09 · on recrute</p>
+      <h2>Sept pôles. <span class="accent">Quatre places à prendre.</span></h2>
+      <p class="lead wide">Chaque membre porte un pôle technique avec une vraie difficulté, et un rôle transverse dans l'équipe.</p>
+      <!-- TODO : passer en .pole-taken les 3 pôles portés par les fondateurs (et retirer « ouvert ») -->
+      <div class="poles">
+        <article class="pole">
+          <span class="pole-n mono">1</span>
+          <h3>Agrégation et temps réel</h3>
+          <p>Collecte multi-sources, normalisation, déduplication à grande échelle.</p>
+          <span class="pole-role">+ Chef·fe de projet</span>
+          <span class="badge mono">ouvert</span>
+        </article>
+        <article class="pole">
+          <span class="pole-n mono">2</span>
+          <h3>Matching IA</h3>
+          <p>Un modèle maison, entraîné sur les retours des utilisateurs, hébergé en Europe.</p>
+          <span class="pole-role">+ Responsable data et jeux de test</span>
+          <span class="badge mono">ouvert</span>
+        </article>
+        <article class="pole">
+          <span class="pole-n mono">3</span>
+          <h3>Génération et anti-hallucination</h3>
+          <p>CV et lettres ancrés sur le profil, vérificateur automatique, compatibilité avec les logiciels de tri (ATS).</p>
+          <span class="pole-role">+ Responsable qualité IA</span>
+          <span class="badge mono">ouvert</span>
+        </article>
+        <article class="pole">
+          <span class="pole-n mono">4</span>
+          <h3>Extension navigateur</h3>
+          <p>Un agent de remplissage universel, résistant aux changements des sites, avec son banc de test.</p>
+          <span class="pole-role">+ Responsable tests et QA</span>
+          <span class="badge mono">ouvert</span>
+        </article>
+        <article class="pole">
+          <span class="pole-n mono">5</span>
+          <h3>App mobile</h3>
+          <p>Notifications, swipe, validation en un geste, sur iOS et Android.</p>
+          <span class="pole-role">+ Responsable UX/UI et design system</span>
+          <span class="badge mono">ouvert</span>
+        </article>
+        <article class="pole">
+          <span class="pole-n mono">6</span>
+          <h3>App web et espace écoles</h3>
+          <p>Le tableau de bord étudiant et l'espace B2B des écoles.</p>
+          <span class="pole-role">+ Product owner</span>
+          <span class="badge mono">ouvert</span>
+        </article>
+        <article class="pole">
+          <span class="pole-n mono">7</span>
+          <h3>Sécurité, RGPD et infra</h3>
+          <p>Chiffrement, modélisation des menaces, pentest de l'extension, conformité RGPD et AI Act, détection des fausses offres, CI/CD, monitoring.</p>
+          <span class="pole-role">+ Responsable conformité et DevOps</span>
+          <span class="badge mono">ouvert</span>
+        </article>
       </div>
     </section>
 
     <!-- ÉQUIPE -->
-    <section id="equipe">
-      <h2>L'équipe fondatrice</h2>
-      <div class="cards">
-        <article class="card"><h3>Fondateur·rice 1</h3><p>Rôle · une phrase de motivation.</p></article>
-        <article class="card"><h3>Fondateur·rice 2</h3><p>Rôle · une phrase de motivation.</p></article>
-        <article class="card"><h3>Fondateur·rice 3</h3><p>Rôle · une phrase de motivation.</p></article>
+    <section class="wrap section" id="equipe">
+      <p class="eyebrow mono">10 · l'équipe</p>
+      <h2>Les fondateurs.</h2>
+      <!-- TODO : prénoms, pôle et rôle de chacun, une phrase de motivation. Photo facultative (img/, carré). -->
+      <div class="grid-3">
+        <article class="person"><span class="avatar" aria-hidden="true">?</span><h3>Prénom</h3><p class="mono small">Pôle · rôle</p><p>Une phrase sur ce qui te motive dans Postulo.</p></article>
+        <article class="person"><span class="avatar" aria-hidden="true">?</span><h3>Prénom</h3><p class="mono small">Pôle · rôle</p><p>Une phrase sur ce qui te motive dans Postulo.</p></article>
+        <article class="person"><span class="avatar" aria-hidden="true">?</span><h3>Prénom</h3><p class="mono small">Pôle · rôle</p><p>Une phrase sur ce qui te motive dans Postulo.</p></article>
+      </div>
+    </section>
+
+    <!-- APPEL FINAL -->
+    <section class="wrap section">
+      <div class="cta-block">
+        <h2>La prochaine offre sort peut-être dans 40 secondes. <span>Aide-nous à être là.</span></h2>
+        <!-- TODO : remplacer par l'URL de la page Postulo sur la plateforme Innovation -->
+        <a class="btn btn-cream" href="https://innovation.epitech.eu/">Voir Postulo sur la plateforme Innovation
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>Postulo · Epitech MSc — End-of-Study Project ·
-      <a href="https://innovation.epitech.eu/">Page Innovation Platform</a></p>
+  <footer class="footer">
+    <div class="wrap footer-inner mono">
+      <span>postulo · projet de fin d'études · epitech nantes · 2026–2028</span>
+      <a href="#top">haut de page ↑</a>
+    </div>
   </footer>
 </body>
 </html>
