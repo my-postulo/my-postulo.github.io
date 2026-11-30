@@ -1,4 +1,4 @@
-# Showcase — NOM DU PROJET
+# Showcase — Postulo
 
 Page de présentation publique (GitHub Pages) de notre End-of-Study Project Epitech MSc.
 Support de promotion, **pas un prototype**.
