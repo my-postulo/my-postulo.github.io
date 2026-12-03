@@ -493,9 +493,18 @@
 
   const tl = $("#timeline");
   if (tl) {
+    const tlItems = [...tl.children];
     const upd = () => {
       const r = tl.getBoundingClientRect();
-      tl.style.setProperty("--tl", reduce ? .25 : clamp((innerHeight * .8 - r.top) / (r.height + innerHeight * .4)).toFixed(3));
+      const k = reduce ? .25 : clamp((innerHeight * .8 - r.top) / (r.height + innerHeight * .4));
+      tl.style.setProperty("--tl", k.toFixed(3));
+      // chaque point s'allume quand la ligne l'atteint (sur téléphone, sans ligne : quand on arrive dessus)
+      const vertical = innerWidth <= 860;
+      tlItems.forEach(li => {
+        const on = vertical ? li.getBoundingClientRect().top < innerHeight * .7
+                            : k * tl.offsetWidth >= li.offsetLeft + 4;
+        li.classList.toggle("reached", on);
+      });
     };
     addEventListener("scroll", upd, { passive: true }); upd();
   }
