@@ -61,6 +61,40 @@
     cards.push({ el, i, k: i < FEED ? i : -1, r, stampA: !!chaosStamp, late: r[10] < .72 || i < FEED, st: {} });
   }
 
+  // CV et lettres froissés (rendus 3D) qui tourbillonnent avec les offres, puis sont aspirés au centre
+  const PAPER_IMGS = ["papier-cv-1", "papier-lettre-1", "papier-cv-2", "papier-lettre-2"];
+  const papersBox = document.createElement("div");
+  papersBox.className = "papers";
+  world.insertBefore(papersBox, cardsBox);
+  const papers = [];
+  for (let i = 0; i < (small ? 5 : 9); i++) {
+    const el = new Image();
+    el.src = `img/3d/${PAPER_IMGS[i % PAPER_IMGS.length]}.webp`;
+    el.className = "paper"; el.alt = ""; el.decoding = "async";
+    papersBox.appendChild(el);
+    papers.push({ el, r: Array.from({ length: 8 }, rnd) });
+  }
+  function paperState(pp, p, t) {
+    const { r } = pp, W = L.W * L.u, H = L.H * L.u, cx = L.cx * L.u;
+    const ch = range(p, .06, .46), dir = r[1] < .5 ? 1 : -1;
+    const ang = r[0] * Math.PI * 2 + dir * (ch * Math.PI * 1.7 + t * .04);
+    const rad = (.55 + r[2] * .5) * (L.mobile ? .4 : .3) * W;
+    let x = cx + (L.mobile ? 0 : W * .05) + Math.cos(ang) * rad;
+    let y = Math.sin(ang) * rad * .7 + (r[3] - .5) * H * .25 + Math.sin(t * .5 + r[6] * 6) * 14;
+    let z = -520 - r[4] * 1300 + ch * 380;
+    let s = (L.mobile ? .7 : 1) * (.75 + r[7] * .35);
+    const col = range(p, .43, .515);
+    x = lerp(x, cx, col); y = lerp(y, 0, col); z = lerp(z, -500, col); s = lerp(s, .12, ease(col));
+    const spin = ch * 260 + col * 300;
+    return {
+      x, y, z, s,
+      rx: (r[5] - .5) * 50 + spin * (r[5] < .5 ? .4 : -.3) + Math.sin(t * .3 + r[6] * 6) * 8,
+      ry: (r[6] - .5) * 70 + spin * (r[6] < .5 ? .5 : -.4),
+      rz: (r[7] - .5) * 60 + spin * .2 * dir,
+      o: clamp(.98 + z / 2600, .35, .92) * (1 - range(p, .49, .52)),
+    };
+  }
+
 
   /* ---------- mise en page (en pixels écran, convertie en unités du monde) ---------- */
   const L = {};
@@ -90,13 +124,16 @@
     const { r } = c, W = L.W * L.u, H = L.H * L.u, cx = L.cx * L.u;
     switch (name) {
       case "cloud": {
-        const z = -500 - r[2] * 2300;
-        return { x: (r[0] * 1.7 - .55) * W, y: (r[1] - .5) * H * 1.3 + Math.sin(t * .4 + r[3] * 6) * 18,
-          z, rx: (r[4] - .5) * 40, ry: (r[5] - .5) * 60 - 10, rz: (r[6] - .5) * 30, s: 1, o: clamp(.95 + z / 2600, .18, .8) };
+        // nuage décalé à droite et en profondeur : le titre, à gauche, reste dégagé
+        const z = -700 - r[2] * 2400;
+        const x = L.mobile ? (r[0] - .5) * W * 1.6 : (r[0] * 1.05 - .12) * W;
+        const y = L.mobile ? (r[1] * .9 - 1.05) * H * .5 : (r[1] - .5) * H * 1.25;
+        return { x, y: y + Math.sin(t * .4 + r[3] * 6) * 18,
+          z, rx: (r[4] - .5) * 40, ry: (r[5] - .5) * 60 - 18, rz: (r[6] - .5) * 30, s: 1, o: clamp(.85 + z / 3200, .14, .6) };
       }
       case "chaos": case "chaos2": {
         const k = name === "chaos2" ? 1 : 0;
-        return { x: (r[0] - .5) * W * 1.25 + k * (r[7] - .5) * 160, y: (r[1] - .5) * H * 1.05 + k * (r[8] - .5) * 90,
+        return { x: (r[0] * 1.3 - (L.mobile ? .65 : .38)) * W + k * (r[7] - .5) * 160, y: (r[1] - .5) * H * 1.05 + k * (r[8] - .5) * 90,
           z: -950 + r[2] * 1150 - k * 160, rx: (r[4] - .5) * 70 + k * 12, ry: (r[5] - .5) * 90 - k * 14,
           rz: (r[6] - .5) * 40 + Math.sin(t * .7 + r[3] * 6) * 2.5, s: 1, o: 1 };
       }
@@ -218,7 +255,7 @@
     });
     rail.forEach((li, i) => li.classList.toggle("on", i === active));
     hint.classList.toggle("off", p > .015);
-    capsBox.style.setProperty("--scrim", L.mobile ? 0 : bump(p, .08, .12, .5, .53).toFixed(3));
+    capsBox.style.setProperty("--scrim", (L.mobile ? 1 - range(p, .05, .09) : 1 - range(p, .5, .535)).toFixed(3));
     mockLabel.classList.toggle("on", p > .085 && p < .995);
   }
 
@@ -288,7 +325,6 @@
     if (!reduce) t += dt;
     if (visible) {
       readScroll();
-      const prev = sp;
       sp = reduce ? target : sp + (target - sp) * Math.min(1, dt * 7);
       if (Math.abs(target - sp) < .0002) sp = target;
       const p = sp;
@@ -307,15 +343,20 @@
         c.el.classList.toggle("is-feed", c.k >= 0 && p > .585);
         c.el.classList.toggle("is-top", c.k === 0 && p > .6 && p < .72);
       }
+      for (const pp of papers) put(pp.el, paperState(pp, p, t));
       ui(p, t);
+      warpNow = bump(p, .4, .47, .52, .57) * .55;
+    } else warpNow = 0;
 
-      const vel = Math.abs(sp - prev) / Math.max(dt, .001);
-      const warp = bump(p, .4, .47, .52, .57) * .55;
-      if (!reduce) stars(dt, .025 + Math.min(.9, vel * 1.4) + warp);
-      else if (!stars.done) { stars(0, 0); stars.done = true; }
-    }
+    // le reste de la page : étoiles, aurores, halo, assemblage 3D, mots en relief
+    const y = scrollY, vy = Math.abs(y - lastY) / Math.max(dt, .001); lastY = y;
+    velS += (Math.min(1.2, vy / 2600) - velS) * Math.min(1, dt * 6);
+    if (!reduce) stars(dt, .022 + velS + warpNow);
+    else if (!stars.done) { stars(0, 0); stars.done = true; }
+    page();
     requestAnimationFrame(frame);
   }
+  let lastY = scrollY, velS = 0, warpNow = 0;
 
   // repères de navigation dans le film
   [["probleme", .13], ["solution", .5]].forEach(([id, p]) => {
@@ -333,6 +374,66 @@
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: "100px" }).observe(film);
   requestAnimationFrame(frame);
 
+  /* ---------- profondeur des sections ----------
+     Chaque carte arrive de la profondeur (recul, inclinaison, fondu) puis se pose à plat,
+     en suivant le scroll ; les grands mots d'arrière-plan défilent plus lentement que le contenu. */
+  const space = $(".space"), spot = $(".spot"), rig = $(".phone-rig");
+  const depthEls = $$(".tilt, .compare li, .principles article, .timeline li, .why, .video, .cta-block");
+  depthEls.forEach(el => {
+    el.classList.add("depth");
+    el.classList.remove("reveal"); // l'assemblage remplace l'apparition simple
+    const sibs = [...el.parentElement.children];
+    el._idx = Math.min(sibs.indexOf(el), 6);
+    el._side = el.getBoundingClientRect().left + el.offsetWidth / 2 < innerWidth / 2 ? -1 : 1;
+  });
+  const ghosts = $$(".ghost");
+  const near = new Set();
+  const nio = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? near.add(e.target) : near.delete(e.target))), { rootMargin: "25% 0px" });
+  [...depthEls, ...ghosts].forEach(el => nio.observe(el));
+
+  let docH = 1;
+  const measure = () => { docH = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+  measure(); addEventListener("resize", measure); addEventListener("load", measure);
+
+  let smx = innerWidth / 2, smy = innerHeight / 2, tmx = smx, tmy = smy;
+  if (finePointer && !reduce) {
+    addEventListener("pointermove", e => { tmx = e.clientX; tmy = e.clientY; spot.classList.add("on"); }, { passive: true });
+    document.addEventListener("pointerleave", () => spot.classList.remove("on"));
+  }
+
+  function page() {
+    if (reduce) return;
+    const vh = innerHeight;
+    space.style.setProperty("--pg", (scrollY / docH).toFixed(4));
+    smx += (tmx - smx) * .12; smy += (tmy - smy) * .12;
+    spot.style.transform = `translate3d(${smx.toFixed(1)}px, ${smy.toFixed(1)}px, 0)`;
+    if (rig) { // le téléphone pivote en suivant le scroll et flotte doucement
+      const r = rig.getBoundingClientRect();
+      if (r.bottom > -100 && r.top < vh + 100) {
+        const k = clamp((vh - r.top) / (vh + r.height));
+        const f = performance.now() / 1000;
+        rig.style.setProperty("--pry", (lerp(-34, 16, ease(k)) + Math.sin(f * .6) * 3).toFixed(2) + "deg");
+        rig.style.setProperty("--prx", (lerp(12, -6, k)).toFixed(2) + "deg");
+        rig.style.setProperty("--pfy", (Math.sin(f * 1.1) * 9).toFixed(1) + "px");
+      }
+    }
+    for (const el of near) {
+      const r = el.getBoundingClientRect();
+      if (el.classList.contains("ghost")) {
+        el.style.setProperty("--gy", ((r.top + r.height / 2 - vh / 2) * -.28).toFixed(1) + "px");
+        continue;
+      }
+      const k = clamp(((vh - r.top) / (vh * .62)) * 1.12 - el._idx * .07);
+      const e = 1 - Math.pow(1 - k, 3);
+      const q = 1 - e;
+      el.style.setProperty("--ay", (q * 110).toFixed(1) + "px");
+      el.style.setProperty("--az", (q * -320).toFixed(1) + "px");
+      el.style.setProperty("--ar", (q * 32).toFixed(2) + "deg");
+      el.style.setProperty("--aw", (q * 14 * el._side).toFixed(2) + "deg");
+      el.style.setProperty("--ao", (.08 + .92 * e).toFixed(3));
+    }
+  }
+
   /* ---------- sections : apparition, compteurs, inclinaison, frise ---------- */
   const io = new IntersectionObserver(entries => {
     for (const e of entries) {
@@ -349,6 +450,7 @@
     el.style.setProperty("--d", Math.min(sibs.indexOf(el), 6) * 70 + "ms");
     io.observe(el);
   });
+  depthEls.forEach(el => { if (el.querySelector("[data-count]")) io.observe(el); });
 
   function countUp(el) {
     const n = +el.dataset.count;
