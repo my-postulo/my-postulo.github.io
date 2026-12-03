@@ -83,15 +83,22 @@
     let y = Math.sin(ang) * rad * .7 + (r[3] - .5) * H * .25 + Math.sin(t * .5 + r[6] * 6) * 14;
     let z = -520 - r[4] * 1300 + ch * 380;
     let s = (L.mobile ? .7 : 1) * (.75 + r[7] * .35);
-    const col = range(p, .43, .515);
-    x = lerp(x, cx, col); y = lerp(y, 0, col); z = lerp(z, -500, col); s = lerp(s, .12, ease(col));
-    const spin = ch * 260 + col * 300;
+    // 1) elles rejoignent l'anneau du tourbillon (centré sur le logo, comme les offres),
+    // 2) puis spiralent jusqu'au logo et disparaissent dedans
+    const jn = ease(range(p, .4, .47)), col = ease(range(p, .47, .515));
+    const a2 = r[0] * Math.PI * 2 + t * .35 + col * Math.PI * 1.5;
+    const R = Math.min(W, H) * (.36 + r[2] * .12) * (1 - col);
+    x = lerp(x, Math.cos(a2) * R, jn);
+    y = lerp(y, Math.sin(a2) * R * .5, jn);
+    z = lerp(z, lerp(-380 + Math.sin(a2) * 260, -320, col), jn);
+    s = lerp(s, .6, jn) * lerp(1, .15, col);
+    const spin = ch * 260 + jn * 120 + col * 300;
     return {
       x, y, z, s,
       rx: (r[5] - .5) * 50 + spin * (r[5] < .5 ? .4 : -.3) + Math.sin(t * .3 + r[6] * 6) * 8,
       ry: (r[6] - .5) * 70 + spin * (r[6] < .5 ? .5 : -.4),
       rz: (r[7] - .5) * 60 + spin * .2 * dir,
-      o: clamp(.98 + z / 2600, .35, .92) * (1 - range(p, .49, .52)),
+      o: clamp(.98 + z / 2600, .35, .92) * (1 - range(p, .5, .52)),
     };
   }
 
@@ -210,7 +217,8 @@
 
     // notification
     const kn = bump(p, .565, .59, .7, .72);
-    put(notif, { x: cx + (m ? 0 : 150), y: m ? -175 : -350 + (1 - ease(range(p, .565, .59))) * -80, z: 90, rx: 0, ry: m ? 0 : -16, rz: 0, s: 1, o: kn });
+    // jamais sous la barre de navigation : son centre reste au moins à 150 px du haut de l'écran
+    put(notif, { x: cx + (m ? 0 : 150), y: m ? -175 : Math.max(-350, (150 - L.H / 2) * u) + (1 - ease(range(p, .565, .59))) * -80, z: 90, rx: 0, ry: m ? 0 : -16, rz: 0, s: 1, o: kn });
 
     // score expliqué
     const ks = bump(p, .615, .645, .7, .72);
