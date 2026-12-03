@@ -24,11 +24,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; } /* rien ne doit dépasser sur les côtés (téléphone) */
 body {
   margin: 0; background: #010D0E; color: var(--text);
   font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 17px; line-height: 1.55; overflow-x: hidden;
+  font-size: 17px; line-height: 1.55; overflow-x: hidden; overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 body::before { /* grain très léger */
@@ -530,4 +530,7 @@ cite { display: block; margin-top: 4px; font: 600 12px/1.3 var(--mono); color: v
   .ma-tx b { white-space: normal; font-size: 13.5px; line-height: 1.25; }
   .ma-list li { gap: 10px; padding: 10px; }
   .ma-ring { width: 40px; height: 40px; font-size: 13px; }
+}
+@media (max-width: 600px) {
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
 }
