@@ -102,8 +102,8 @@
     const W = innerWidth, H = innerHeight;
     L.W = W; L.H = H; L.mobile = W < 820;
     if (L.mobile) {
-      L.scale = clamp(W / 540, .55, .85);
-      L.oy = -H * .13;
+      L.scale = clamp(W / 470, .6, .9);
+      L.oy = -H * .19; // la scène occupe le haut de l'écran, le texte le bas
       L.cx = 0;
     } else {
       L.scale = clamp(Math.min(W / 1440, H / 860), .66, 1.05);
@@ -125,11 +125,12 @@
     switch (name) {
       case "cloud": {
         // nuage décalé à droite et en profondeur : le titre, à gauche, reste dégagé
-        const z = -700 - r[2] * 2400;
-        const x = L.mobile ? (r[0] - .5) * W * 1.6 : (r[0] * 1.05 - .12) * W;
-        const y = L.mobile ? (r[1] * .9 - 1.05) * H * .5 : (r[1] - .5) * H * 1.25;
+        const z = L.mobile ? -250 - r[2] * 1500 : -700 - r[2] * 2400;
+        const x = L.mobile ? (r[0] - .5) * W * 1.7 : (r[0] * 1.05 - .12) * W;
+        const y = L.mobile ? (r[1] * .85 - .72) * H * .62 : (r[1] - .5) * H * 1.25; // téléphone : au-dessus du titre
         return { x, y: y + Math.sin(t * .4 + r[3] * 6) * 18,
-          z, rx: (r[4] - .5) * 40, ry: (r[5] - .5) * 60 - 18, rz: (r[6] - .5) * 30, s: 1, o: clamp(.85 + z / 3200, .14, .6) };
+          z, rx: (r[4] - .5) * 40, ry: (r[5] - .5) * 60 - 18, rz: (r[6] - .5) * 30, s: 1,
+          o: L.mobile ? clamp(.95 + z / 2400, .3, .75) : clamp(.85 + z / 3200, .14, .6) };
       }
       case "chaos": case "chaos2": {
         const k = name === "chaos2" ? 1 : 0;
@@ -150,8 +151,11 @@
         return { x: 0, y: 0, z: -320, rx: 70, ry: 0, rz: c.i * 9, s: .04, o: 0 };
       case "feed":
         if (c.k < 0) return cardState(c, "collapse", t);
-        return { x: cx - (L.mobile ? 0 : 10), y: (c.k - 2) * (L.mobile ? 92 : 122) + (L.mobile ? 40 : 20), z: -c.k * 24,
-          rx: 4, ry: L.mobile ? 0 : -16, rz: 0, s: 1, o: 1 - c.k * .13 };
+        if (L.mobile) // sur téléphone : 3 offres bien espacées, les autres derrière
+          return { x: 0, y: Math.min(c.k, 3) * 150 - 80, z: -c.k * 40 - (c.k > 2 ? 160 : 0), rx: 4, ry: 0, rz: 0,
+            s: 1 - Math.min(c.k, 3) * .03, o: c.k > 2 ? 0 : 1 - c.k * .12 };
+        return { x: cx - 10, y: (c.k - 2) * 122 + 20, z: -c.k * 24,
+          rx: 4, ry: -16, rz: 0, s: 1, o: 1 - c.k * .13 };
       case "feedDim":
         if (c.k < 0) return cardState(c, "collapse", t);
         return { x: cx - (L.mobile ? 0 : 150), y: (c.k - 2) * 122 + 20, z: -c.k * 24 - 80,
@@ -206,11 +210,11 @@
 
     // notification
     const kn = bump(p, .565, .59, .7, .72);
-    put(notif, { x: cx + (m ? 0 : 150), y: m ? -205 : -350 + (1 - ease(range(p, .565, .59))) * -80, z: 90, rx: 0, ry: m ? 0 : -16, rz: 0, s: 1, o: kn });
+    put(notif, { x: cx + (m ? 0 : 150), y: m ? -175 : -350 + (1 - ease(range(p, .565, .59))) * -80, z: 90, rx: 0, ry: m ? 0 : -16, rz: 0, s: 1, o: kn });
 
     // score expliqué
     const ks = bump(p, .615, .645, .7, .72);
-    put(score, { x: m ? 0 : cx + 170, y: m ? -40 : -10, z: m ? 160 : 60 + (1 - ease(range(p, .615, .645))) * -200,
+    put(score, { x: m ? 0 : cx + 170, y: m ? 25 : -10, z: m ? 40 : 60 + (1 - ease(range(p, .615, .645))) * -200,
       rx: 0, ry: m ? 0 : -16, rz: 0, s: 1, o: ks });
     const v = ease(range(p, .63, .67));
     ringFg.style.strokeDashoffset = (327 * (1 - .82 * v)).toFixed(1);
@@ -221,7 +225,7 @@
     const kd = bump(p, .715, .745, .85, .87);
     const gap = m ? 0 : 160;
     put(profile, { x: m ? 0 : cx - gap, y: m ? -120 : 0, z: m ? -200 : 0, rx: 0, ry: m ? 0 : 16, rz: 0, s: m ? .85 : 1, o: m ? kd * .35 : kd });
-    put(cv, { x: m ? 0 : cx + gap, y: m ? 20 : 10, z: m ? 60 : 30, rx: 0, ry: m ? 0 : -16, rz: 0, s: 1, o: kd });
+    put(cv, { x: m ? 0 : cx + gap, y: m ? 45 : 10, z: m ? 20 : 30, rx: 0, ry: m ? 0 : -16, rz: 0, s: 1, o: kd });
     cvLis.forEach((li, i) => li.classList.toggle("on", p > .755 + i * .012));
     cv.classList.toggle("done", p > .82);
     drawThreads(p, kd);
@@ -229,7 +233,7 @@
     // postuler
     const ka = bump(p, .865, .885, .925, .95);
     const fly = ease(range(p, .925, .95));
-    put(apply, { x: cx + fly * 60, y: lerp(0, 40, fly), z: lerp(0, -500, fly), rx: 0, ry: m ? 0 : -12, rz: 0, s: 1, o: ka });
+    put(apply, { x: cx + fly * 60, y: lerp(0, 40, fly), z: lerp(0, -500, fly), rx: 0, ry: m ? 0 : -12, rz: 0, s: m ? 1.02 : 1, o: ka });
     const kcur = ease(range(p, .885, .91));
     cursor.style.transform = `translate(${lerp(110, -150, kcur)}px, ${lerp(110, -26, kcur)}px)`;
     apply.classList.toggle("pressed", p > .912 && p < .93);
@@ -237,7 +241,7 @@
 
     // suivi
     const kk = ease(range(p, .925, .955));
-    put(kanban, { x: cx, y: lerp(80, 0, kk), z: lerp(-400, 0, kk), rx: m ? 0 : 8, ry: m ? 0 : -10, rz: 0, s: m ? .62 : 1.12, o: kk });
+    put(kanban, { x: cx, y: lerp(80, 0, kk) + (m ? 50 : 0), z: lerp(-400, 0, kk), rx: m ? 0 : 8, ry: m ? 0 : -10, rz: 0, s: m ? .64 : 1.12, o: kk });
     const kn2 = ease(range(p, .955, .985));
     kcNew.style.transform = `translateY(${lerp(-60, 0, kn2)}px)`;
     kcNew.style.opacity = kn2.toFixed(2);
