@@ -76,7 +76,7 @@
   }
   function paperState(pp, p, t) {
     const { r } = pp, W = L.W * L.u, H = L.H * L.u, cx = L.cx * L.u;
-    const ch = range(p, .06, .46), dir = r[1] < .5 ? 1 : -1;
+    const ch = range(p, 0, .46), dir = r[1] < .5 ? 1 : -1;
     const ang = r[0] * Math.PI * 2 + dir * (ch * Math.PI * 1.7 + t * .04);
     const rad = (.55 + r[2] * .5) * (L.mobile ? .4 : .3) * W;
     let x = cx + (L.mobile ? 0 : W * .05) + Math.cos(ang) * rad;
@@ -173,7 +173,7 @@
     }
   }
   const CARD_KEYS = [
-    [0, "cloud"], [.07, "cloud"], [.16, "chaos"], [.27, "chaos2"], [.355, "late"], [.42, "late"],
+    [0, "cloud"], [.16, "chaos"], [.27, "chaos2"], [.355, "late"], [.42, "late"],
     [.47, "swirl"], [.512, "collapse"], [.54, "collapse"], [.595, "feed"], [.615, "feed"], [.655, "feedDim"],
     [.69, "feedDim"], [.725, "out"]
   ];
@@ -204,7 +204,7 @@
   Object.assign(threads.style, { position: "absolute", inset: "0", width: "100%", height: "100%", zIndex: 2 });
 
   const capsBox = $(".captions"), caps = $$(".cap"), rail = $$(".rail li");
-  const CAPS = [[-1, .07], [.1, .25], [.29, .41], [.445, .53], [.565, .685], [.72, .84], [.87, 2]];
+  const CAPS = [[-1, .05], [.1, .25], [.29, .41], [.445, .53], [.565, .685], [.72, .84], [.87, 2]];
   const hint = $("#hint"), mockLabel = $(".mock-label"), glow = $(".glow-a");
 
   function ui(p, t) {
@@ -266,7 +266,7 @@
       c.style.transform = `translateY(${dy.toFixed(1)}px)`;
     });
     rail.forEach((li, i) => li.classList.toggle("on", i === active));
-    hint.classList.toggle("off", p > .015);
+    hint.classList.toggle("off", p > .008);
     capsBox.style.setProperty("--scrim", (L.mobile ? 1 - range(p, .05, .09) : 1 - range(p, .5, .535)).toFixed(3));
     mockLabel.classList.toggle("on", p > .085 && p < .995);
   }
@@ -346,7 +346,10 @@
       const chaos = bump(p, .1, .18, .4, .47);
       const camY = cmx * 5 + Math.sin(t * .25) * 3 * chaos;
       const camX = -cmy * 4 + chaos * 4;
-      world.style.transform = `translate3d(0px, ${L.oy.toFixed(1)}px, 0) scale(${L.scale.toFixed(3)}) rotateX(${camX.toFixed(2)}deg) rotateY(${camY.toFixed(2)}deg)`;
+      // la caméra avance dès le premier coup de molette, puis se stabilise pendant le chaos
+      const push = Math.sin(range(p, 0, .16) * Math.PI / 2);
+      const camZ = push * 220 * (1 - range(p, .4, .47));
+      world.style.transform = `translate3d(0px, ${L.oy.toFixed(1)}px, ${camZ.toFixed(1)}px) scale(${L.scale.toFixed(3)}) rotateX(${(camX + push * 6 * (1 - chaos)).toFixed(2)}deg) rotateY(${(camY - push * 8 * (1 - chaos)).toFixed(2)}deg)`;
 
       for (const c of cards) {
         put(c.el, sampleKeys(CARD_KEYS, p, n => cardState(c, n, t), t));
