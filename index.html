@@ -25,7 +25,7 @@
   <link rel="icon" href="img/favicon-64.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/postulo.css?v=4">
+  <link rel="stylesheet" href="css/postulo.css?v=5">
   <script src="js/postulo.js?v=3" defer></script>
 </head>
 <body>
@@ -179,13 +179,10 @@
     <!-- ===================== TEASER ===================== -->
     <section class="section wrap" id="teaser">
       <div class="video reveal">
-        <!-- TODO : héberger le teaser sur YouTube (GitHub refuse les fichiers > 100 Mo), puis remplacer le bloc .video-placeholder par :
-        <iframe src="https://www.youtube-nocookie.com/embed/ID_VIDEO" title="Teaser Postulo" loading="lazy"
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
-        <div class="video-placeholder">
-          <span class="play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg></span>
-          <span>Le teaser arrive bientôt</span>
-        </div>
+        <video controls preload="none" playsinline poster="img/teaser-poster.webp" width="1920" height="1080">
+          <source src="video/postulo-teaser.mp4" type="video/mp4">
+          Ton navigateur ne lit pas la vidéo : <a href="video/postulo-teaser.mp4">télécharger le teaser</a>.
+        </video>
       </div>
     </section>
 
